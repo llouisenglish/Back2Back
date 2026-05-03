@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #000;
+  --bg2: #0d0d0d;
+  --bg3: #161616;
+  --border: rgba(255,255,255,0.08);
+  --text: #fff;
+  --text2: rgba(255,255,255,0.5);
+  --text3: rgba(255,255,255,0.25);
+  --green: #34d399;
+  --green-dim: rgba(52,211,153,0.1);
+  --red: #ef4444;
+  --radius: 8px;
+  --font: 'DM Sans', sans-serif;
+  --font-display: 'Bebas Neue', sans-serif;
+}
+
+html, body, #root { height: 100%; }
+body { background: var(--bg); color: var(--text); font-family: var(--font); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; font-family: var(--font); }
+input, textarea, select { font-family: var(--font); }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 20px; border-radius: var(--radius); font-size: 14px; font-weight: 500; border: none; transition: all 0.15s; white-space: nowrap; }
+.btn-primary { background: var(--green); color: #000; }
+.btn-primary:hover { background: #2dbd8a; transform: translateY(-1px); }
+.btn-ghost { background: rgba(255,255,255,0.06); color: var(--text2); border: 0.5px solid var(--border); }
+.btn-ghost:hover { background: rgba(255,255,255,0.1); color: var(--text); }
+.btn-outline { background: transparent; color: var(--green); border: 0.5px solid var(--green); }
+.btn-outline:hover { background: var(--green-dim); }
+.btn-sm { padding: 7px 14px; font-size: 13px; }
+.btn-danger { background: rgba(239,68,68,0.1); color: var(--red); border: 0.5px solid rgba(239,68,68,0.2); }
+
+.input { width: 100%; background: var(--bg3); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 11px 16px; color: var(--text); font-size: 14px; outline: none; transition: border-color 0.15s; }
+.input:focus { border-color: rgba(52,211,153,0.4); }
+.input::placeholder { color: var(--text3); }
+textarea.input { resize: vertical; min-height: 80px; }
+
+.card { background: var(--bg2); border: 0.5px solid var(--border); border-radius: 12px; padding: 20px; }
+.badge { display: inline-block; font-size: 11px; padding: 3px 9px; border-radius: 20px; font-weight: 500; }
+.badge-green { background: rgba(52,211,153,0.12); color: var(--green); }
+.badge-dim { background: rgba(255,255,255,0.06); color: var(--text2); }
+
+.avatar { border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0; overflow: hidden; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.page-wrap { max-width: 1100px; margin: 0 auto; padding: 32px 24px; }
+.page-title { font-family: var(--font-display); font-size: 42px; letter-spacing: 1px; margin-bottom: 8px; }
+.page-sub { color: var(--text2); font-size: 15px; margin-bottom: 32px; }
+
+.empty-state { text-align: center; padding: 64px 24px; color: var(--text3); font-size: 14px; }
+.empty-state .icon { font-size: 32px; margin-bottom: 12px; }
+.empty-state p { margin-bottom: 16px; }
+
+.genre-tag { display: inline-block; font-size: 11px; padding: 4px 10px; border-radius: 20px; background: rgba(255,255,255,0.06); color: var(--text2); border: 0.5px solid var(--border); }
+.divider { height: 0.5px; background: var(--border); margin: 16px 0; }
+
+.spinner { width: 20px; height: 20px; border: 2px solid rgba(255,255,255,0.1); border-top-color: var(--green); border-radius: 50%; animation: spin 0.6s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.toast { position: fixed; bottom: 24px; right: 24px; z-index: 1000; background: var(--bg3); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 12px 18px; font-size: 14px; box-shadow: 0 8px 32px rgba(0,0,0,0.4); animation: slideUp 0.2s ease; }
+.toast.success { border-color: rgba(52,211,153,0.3); color: var(--green); }
+.toast.error { border-color: rgba(239,68,68,0.3); color: var(--red); }
+@keyframes slideUp { from { transform: translateY(8px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
